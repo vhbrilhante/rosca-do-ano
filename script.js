@@ -1,8 +1,16 @@
 // Pra mudar as categorias, é só editar esta lista.
 const CATEGORIAS = [
-  { nome: "Planta do Ano", desc: "Foi em tudo e não fez nada. Só faltou regar." },
-  { nome: "PT do Ano", desc: "Quem mais deu perda total em 2026." },
+  { nome: "Falou que ia pros Estados Unidos e não foi", desc: "Fez a despedida e tudo. Segue entre nós." },
   { nome: "Melhor Casal de 2026", desc: "Vale casal oficial, ficante enrolado e dupla que já devia ter se assumido.", campos: ["Um", "O outro"], junta: " + " },
+  { nome: "PT do Ano", desc: "Quem mais deu perda total em 2026." },
+  { nome: "Protagonista do Ano", desc: "O ano foi sobre essa pessoa. O resto foi figurante." },
+  { nome: "Treta do Ano", desc: "A briga que rendeu mais assunto no grupo.", campos: ["Qual foi a treta?"] },
+  { nome: "Fígado de Ferro", desc: "Bebeu o ano inteiro e continua de pé." },
+  { nome: "Topa Tudo", desc: "Disse \"bora\" antes de saber pra onde." },
+  { nome: "Inimigo do Fim", desc: "O rolê acabou faz três horas e ele quer saber do after." },
+  { nome: "Sumida do Ano", desc: "Visualizou em fevereiro. Estamos aguardando." },
+  { nome: "Chato do Ano", desc: "A gente ama. Mas é chato." },
+  { nome: "Planta do Ano", desc: "Foi em tudo e não fez nada. Só faltou regar." },
   { nome: "Migué de Ouro", desc: "O \"tô chegando\" que ainda nem tomou banho." },
   { nome: "Emocionado do Ano", desc: "Duas conversas e já tava escolhendo o nome dos filhos." },
   { nome: "Recaída do Ano", desc: "Jurou que nunca mais. Voltou. Várias vezes." },
@@ -11,7 +19,7 @@ const CATEGORIAS = [
   { nome: "História do Ano", desc: "O perrengue que vai ser contado até 2050.", campos: ["Qual foi a história?"] },
   { nome: "Rosca de Ouro", desc: "O prêmio máximo. A lenda do GBG em 2026.", final: true },
 ];
-const CHAVE = "rosca-de-ouro-2026";
+const CHAVE = "rosca-de-ouro-2026-v2";
 const $ = (id) => document.getElementById(id);
 const form = $("form");
 
