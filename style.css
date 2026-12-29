@@ -1,0 +1,130 @@
+:root {
+  --ouro: #ffc42e;
+  --creme: #fff6df;
+  --vinho: #4a1024;
+  --vinho-claro: #7c3b50;
+  --rosa: #ff6f9c;
+  --display: "Chango", "Arial Black", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--vinho);
+  font: 400 1.0625rem/1.5 "Figtree", system-ui, sans-serif;
+}
+h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.topo {
+  background: var(--ouro);
+  min-height: 88svh;
+  padding: 2.5rem clamp(1.25rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+}
+h1 { font-size: clamp(2.7rem, 6.6vw, 6.4rem); line-height: 1; }
+.topo p { font-size: 1.25rem; max-width: 32ch; margin: 1.5rem 0 2rem; }
+.rosca { width: min(115%, 82svh); justify-self: center; }
+
+.botao, .limpar {
+  font: 800 1rem/1 "Figtree", system-ui, sans-serif;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  background: var(--vinho);
+  color: var(--creme);
+  text-decoration: none;
+}
+.botao:hover { background: #691833; }
+.barra .botao { background: var(--ouro); color: var(--vinho); }
+.barra .botao:hover { background: #ffd563; }
+.limpar { background: none; color: inherit; padding: 0 .9rem; }
+.limpar:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+main { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+.eleitor { display: block; font-weight: 800; max-width: 26rem; margin-bottom: 2rem; }
+
+.categorias { list-style: none; margin: 0; padding: 0; }
+.categoria {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr minmax(0, 20rem);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2rem 0;
+  border-top: 2px solid #ecd9ae;
+}
+.numero { font: 400 2.75rem/1 var(--display); color: #dd9000; }
+.categoria h2 { font-size: 1.5rem; line-height: 1.15; margin-bottom: .5rem; }
+.categoria p { color: var(--vinho-claro); max-width: 42ch; }
+.campos { display: grid; gap: .6rem; }
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem 1rem;
+  font: 600 1.0625rem "Figtree", system-ui, sans-serif;
+  color: var(--vinho);
+  background: #fff;
+  border: 2px solid #b98a95;
+  border-radius: .75rem;
+}
+.eleitor input { margin-top: .5rem; }
+input::placeholder { color: #8a6470; font-weight: 400; }
+.votada .numero { color: var(--vinho); }
+.votada input { border-color: var(--vinho); background: #ffedb8; }
+
+.final {
+  background: var(--ouro);
+  border: 0;
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  margin-top: 1rem;
+}
+.final h2 { font-size: 2.1rem; }
+.final .numero, .final p { color: var(--vinho); }
+.final.votada input { background: #fff; }
+
+.barra {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem clamp(1.25rem, 6vw, 6rem) calc(.75rem + env(safe-area-inset-bottom));
+  background: var(--vinho);
+  color: var(--creme);
+}
+.barra p { font-weight: 600; font-variant-numeric: tabular-nums; }
+.acoes { display: flex; gap: .25rem; }
+
+@media (max-width: 760px) {
+  .topo { grid-template-columns: 1fr; padding-top: 2.5rem; padding-bottom: 0; align-content: space-between; min-height: 92svh; }
+  .topo p { font-size: 1.125rem; margin: 1rem 0 1.5rem; }
+  .rosca { width: min(92vw, 52svh); margin-bottom: -5rem; }
+  .categoria { grid-template-columns: 3.75rem 1fr; gap: 1rem .5rem; align-items: start; }
+  .numero { font-size: 1.9rem; }
+  .categoria h2 { font-size: 1.3rem; }
+  .campos { grid-column: 1 / -1; }
+  .final { padding: 2rem 1.25rem; }
+  .final h2 { font-size: 1.7rem; }
+  .barra { font-size: .95rem; gap: .5rem; }
+  .barra .botao { padding: 0 1.1rem; }
+  .limpar { padding: 0 .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rosca { animation: gira 90s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

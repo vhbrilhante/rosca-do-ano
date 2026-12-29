@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosca de Ouro 2026</title>
+<meta name="description" content="O Oscar do GBG. Dez categorias, nenhum respeito. Vote nos melhores de 2026.">
+<meta name="theme-color" content="#ffc42e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='12' fill='none' stroke='%23c97a12' stroke-width='13'/><circle cx='20' cy='20' r='12' fill='none' stroke='%23ff6f9c' stroke-width='8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-texto">
+    <h1>Rosca de Ouro 2026</h1>
+    <p>O Oscar do GBG. Dez categorias pra decidir quem fez história e quem passou vergonha.</p>
+    <a class="botao" href="#cedula">Votar agora</a>
+  </div>
+  <svg class="rosca" id="rosca" viewBox="0 0 400 400" role="img" aria-label="Uma rosca dourada com cobertura rosa e granulado">
+    <circle cx="200" cy="200" r="122" fill="none" stroke="#a85a08" stroke-width="140"/>
+    <circle cx="200" cy="193" r="122" fill="none" stroke="#e8921a" stroke-width="134"/>
+    <path id="cobertura" fill="#ff6f9c" fill-rule="evenodd"/>
+    <path d="M104 142a112 112 0 0 1 62-54" fill="none" stroke="#ffc3d5" stroke-width="13" stroke-linecap="round"/>
+    <g id="granulado"></g>
+  </svg>
+</header>
+
+<main id="cedula">
+  <form id="form" autocomplete="off">
+    <label class="eleitor">Quem tá votando?
+      <input name="eleitor" maxlength="40" placeholder="Seu nome ou vulgo">
+    </label>
+    <ol class="categorias" id="categorias"></ol>
+    <noscript>Ative o JavaScript pra ver a cédula.</noscript>
+  </form>
+</main>
+
+<footer class="barra">
+  <p id="contador" aria-live="polite">0 de 10 votos</p>
+  <div class="acoes">
+    <button type="button" class="limpar" id="limpar">Limpar</button>
+    <button type="button" class="botao" id="enviar">Mandar no Zap</button>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
