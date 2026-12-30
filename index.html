@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="topo">
@@ -39,12 +39,8 @@
   </form>
 
   <section class="apuracao" id="apuracao">
-    <h2>Apuração</h2>
-    <p>Copia do grupo as mensagens com os votos, cola tudo aqui de uma vez e veja quantos votos cada um tem.</p>
-    <label for="mensagens">Mensagens do grupo</label>
-    <textarea id="mensagens" rows="7"></textarea>
-    <button type="button" class="botao" id="contar">Contar votos</button>
-    <p id="status" role="status"></p>
+    <h2>Placar ao vivo</h2>
+    <p id="status">Carregando...</p>
     <div id="resultado"></div>
   </section>
 </main>
@@ -53,9 +49,9 @@
   <p id="contador" aria-live="polite">0 de 18 votos</p>
   <div class="acoes">
     <button type="button" class="limpar" id="limpar">Limpar</button>
-    <button type="button" class="botao" id="enviar">Mandar no Zap</button>
+    <button type="button" class="botao" id="enviar">Votar</button>
   </div>
 </footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

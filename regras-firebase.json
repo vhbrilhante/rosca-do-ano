@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "votos": {
+      ".read": true,
+      "$eleitor": {
+        ".write": "newData.exists()",
+        ".validate": "$eleitor.matches(/^[a-z0-9-]+$/) && $eleitor.length <= 40 && newData.hasChildren()",
+        "$campo": {
+          ".validate": "$campo.matches(/^c[0-9]+_[01]$/) && newData.isString() && newData.val().length <= 140"
+        }
+      }
+    }
+  }
+}

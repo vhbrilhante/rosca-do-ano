@@ -48,6 +48,7 @@ h1 { font-size: clamp(2.7rem, 6.6vw, 6.4rem); line-height: 1; }
 }
 .botao:hover { background: #691833; }
 .barra .botao { background: var(--ouro); color: var(--vinho); }
+.botao:disabled { opacity: .6; cursor: default; }
 .barra .botao:hover { background: #ffd563; }
 .limpar { background: none; color: inherit; padding: 0 .9rem; }
 .limpar:hover { text-decoration: underline; }
@@ -69,7 +70,7 @@ main { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
 .categoria h2 { font-size: 1.5rem; line-height: 1.15; margin-bottom: .5rem; }
 .categoria p { color: var(--vinho-claro); max-width: 42ch; }
 .campos { display: grid; gap: .6rem; }
-input, select, textarea {
+input, select {
   width: 100%;
   min-height: 3rem;
   padding: .5rem 1rem;
@@ -98,8 +99,6 @@ input::placeholder { color: #8a6470; font-weight: 400; }
 .apuracao { margin-top: 5rem; }
 .apuracao h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
 .apuracao > p { max-width: 52ch; margin: .75rem 0 1.5rem; }
-.apuracao label { display: block; font-weight: 800; margin-bottom: .5rem; }
-textarea { display: block; resize: vertical; margin-bottom: 1rem; font-weight: 400; }
 .placar { padding: 1.5rem 0; border-top: 2px solid #ecd9ae; }
 .placar h3 { font: 400 1.25rem/1.2 var(--display); margin: 0 0 .75rem; }
 .placar ol { list-style: none; margin: 0; padding: 0; }

@@ -1,3 +1,6 @@
+// Endereço do Realtime Database do Firebase, sem barra no final.
+const BANCO = "";
+
 // Quem pode votar e ser votado.
 const MEMBROS = [
   "Victor Hugo", "Vinícius França", "Tifon", "Cauã Salles", "Isabela Cordeiro",
@@ -74,7 +77,7 @@ function atualizar() {
   return total;
 }
 
-// Os votos ficam salvos só no aparelho de quem votou.
+// Guarda a cédula no aparelho, pra dar pra parar e continuar depois.
 try {
   const salvo = JSON.parse(localStorage.getItem(CHAVE)) || {};
   for (const [nome, valor] of Object.entries(salvo)) {
@@ -99,48 +102,49 @@ form.addEventListener("change", (e) => {
 form.addEventListener("submit", (e) => e.preventDefault());
 
 $("limpar").addEventListener("click", () => {
-  if (!confirm("Apagar todos os seus votos?")) return;
+  if (!confirm("Limpar a cédula neste aparelho? Voto já enviado continua valendo.")) return;
   form.reset();
   atualizar();
   salvar();
 });
 
-$("enviar").addEventListener("click", () => {
+// Cada pessoa tem um voto só no banco. Votar de novo substitui o anterior.
+const idDe = (nome) =>
+  nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+$("enviar").addEventListener("click", async () => {
+  const aviso = (texto) => { $("contador").textContent = texto; };
   if (!atualizar()) {
-    $("contador").textContent = "Vota em alguém primeiro";
+    aviso("Vota em alguém primeiro");
     form.elements.c0_0.focus();
     return;
   }
-  const eleitor = form.elements.eleitor.value;
+  const { eleitor, ...campos } = Object.fromEntries(new FormData(form));
   if (!eleitor) {
-    $("contador").textContent = "Escolhe teu nome primeiro";
+    aviso("Escolhe teu nome primeiro");
     form.elements.eleitor.focus();
     return;
   }
-  const linhas = CATEGORIAS.map((c, i) => `*${i + 1}. ${c.nome}:* ${voto(i) || "sem voto"}`);
-  const titulo = "🍩 *ROSCA DE OURO 2026* 🏆" + `\nVotos de ${eleitor}`;
-  const texto = [titulo, "", ...linhas].join("\n");
-  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  const votos = Object.fromEntries(
+    Object.entries(campos).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)
+  );
+  $("enviar").disabled = true;
+  aviso("Enviando...");
+  try {
+    const resposta = await fetch(`${BANCO}/votos/${idDe(eleitor)}.json`, {
+      method: "PUT",
+      body: JSON.stringify(votos),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resposta.ok) throw new Error(resposta.status);
+    aviso("Voto computado!");
+    $("apuracao").scrollIntoView();
+  } catch {
+    aviso("Não foi. Tenta de novo");
+  } finally {
+    $("enviar").disabled = false;
+  }
 });
-
-// Apuração: lê as mensagens coladas do WhatsApp e conta os votos.
-function lerCedulas(texto) {
-  const cedulas = new Map();
-  texto.replace(/[*\u200e\u200f\r]/g, "").split(/ROSCA DE OURO 2026/).slice(1).forEach((bloco, n) => {
-    const votos = {};
-    for (const linha of bloco.split("\n")) {
-      const m = linha.match(/^\s*\d+\.\s*([^:]+):\s*(.+?)\s*$/);
-      const i = m ? CATEGORIAS.findIndex((c) => c.nome === m[1].trim()) : -1;
-      if (i >= 0 && m[2] !== "sem voto") votos[i] = m[2];
-    }
-    if (!Object.keys(votos).length) return;
-    // Se a pessoa mandou duas vezes, vale a última.
-    const eleitor = bloco.match(/Votos de (.+)/)?.[1].trim() || `anônimo ${n}`;
-    cedulas.delete(eleitor);
-    cedulas.set(eleitor, votos);
-  });
-  return cedulas;
-}
 
 const somar = (mapa, chave) => mapa.set(chave, (mapa.get(chave) || 0) + 1);
 const ordenar = (mapa) => [...mapa].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
@@ -165,29 +169,43 @@ function placar(titulo, linhas) {
   return bloco;
 }
 
-$("contar").addEventListener("click", () => {
-  const cedulas = lerCedulas($("mensagens").value);
-  const resultado = $("resultado");
-  resultado.replaceChildren();
-  if (!cedulas.size) {
-    $("status").textContent = "Não achei nenhum voto aí. Cola as mensagens que saíram do botão Mandar no Zap.";
-    return;
-  }
-  $("status").textContent = `${cedulas.size} ${cedulas.size === 1 ? "pessoa votou" : "pessoas votaram"}: ${[...cedulas.keys()].join(", ")}.`;
+function mostrarPlacar(banco) {
+  const cedulas = MEMBROS.filter((m) => banco?.[idDe(m)]).map((m) => [m, banco[idDe(m)]]);
+  const faltam = MEMBROS.filter((m) => !banco?.[idDe(m)]);
+  $("status").textContent = `${cedulas.length} de ${MEMBROS.length} já votaram.` +
+    (cedulas.length && faltam.length ? ` Faltam: ${faltam.join(", ")}.` : "");
   const total = new Map();
   const placares = CATEGORIAS.map((c, i) => {
     const contagem = new Map();
-    for (const votos of cedulas.values()) {
-      if (!votos[i]) continue;
+    for (const [, votos] of cedulas) {
+      const partes = (c.campos || [""]).map((_, j) => votos[`c${i}_${j}`]).filter(Boolean);
+      if (!partes.length) continue;
       // Casal A + B é o mesmo que B + A.
-      const partes = c.junta ? votos[i].split(c.junta) : [votos[i]];
-      somar(contagem, c.junta === " + " ? partes.sort().join(" + ") : votos[i]);
+      if (c.junta === " + ") partes.sort();
+      somar(contagem, partes.join(c.junta));
       new Set(partes).forEach((p) => MEMBROS.includes(p) && somar(total, p));
     }
     return placar(`${i + 1}. ${c.nome}`, ordenar(contagem));
   });
-  resultado.append(placar("Total de votos de cada um", ordenar(total)), ...placares);
-});
+  $("resultado").replaceChildren(placar("Total de votos de cada um", ordenar(total)), ...placares);
+}
+
+// O Firebase avisa a página toda vez que entra um voto.
+if (BANCO) {
+  const fonte = new EventSource(`${BANCO}/votos.json`);
+  const receber = async (e) => {
+    const { path, data } = JSON.parse(e.data);
+    if (e.type === "put" && path === "/") return mostrarPlacar(data);
+    try {
+      mostrarPlacar(await (await fetch(`${BANCO}/votos.json`)).json());
+    } catch {}
+  };
+  fonte.addEventListener("put", receber);
+  fonte.addEventListener("patch", receber);
+  fonte.addEventListener("error", () => { $("status").textContent = "Sem conexão com o placar. Tentando de novo..."; });
+} else {
+  $("status").textContent = "O placar ainda não foi ligado.";
+}
 
 // Cobertura ondulada e granulado da rosca.
 const ponto = (r, a) => `${(200 + r * Math.cos(a)).toFixed(1)} ${(193 + r * Math.sin(a)).toFixed(1)}`;
