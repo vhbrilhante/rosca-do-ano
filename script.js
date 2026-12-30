@@ -1,5 +1,5 @@
 // Endereço do Realtime Database do Firebase, sem barra no final.
-const BANCO = "";
+const BANCO = "https://rosca-de-ouro-default-rtdb.firebaseio.com";
 
 // Quem pode votar e ser votado.
 const MEMBROS = [
