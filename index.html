@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rosca de Ouro 2026</title>
 <meta name="description" content="O Oscar do GBG. Dezoito categorias, nenhum respeito. Vote nos melhores de 2026.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffc42e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='12' fill='none' stroke='%23c97a12' stroke-width='13'/><circle cx='20' cy='20' r='12' fill='none' stroke='%23ff6f9c' stroke-width='8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="topo">
@@ -31,11 +32,21 @@
 <main id="cedula">
   <form id="form" autocomplete="off">
     <label class="eleitor">Quem tá votando?
-      <input name="eleitor" maxlength="40" placeholder="Seu nome ou vulgo">
+      <select name="eleitor"></select>
     </label>
     <ol class="categorias" id="categorias"></ol>
     <noscript>Ative o JavaScript pra ver a cédula.</noscript>
   </form>
+
+  <section class="apuracao" id="apuracao">
+    <h2>Apuração</h2>
+    <p>Copia do grupo as mensagens com os votos, cola tudo aqui de uma vez e veja quantos votos cada um tem.</p>
+    <label for="mensagens">Mensagens do grupo</label>
+    <textarea id="mensagens" rows="7"></textarea>
+    <button type="button" class="botao" id="contar">Contar votos</button>
+    <p id="status" role="status"></p>
+    <div id="resultado"></div>
+  </section>
 </main>
 
 <footer class="barra">
@@ -45,6 +56,6 @@
     <button type="button" class="botao" id="enviar">Mandar no Zap</button>
   </div>
 </footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

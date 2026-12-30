@@ -69,7 +69,7 @@ main { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
 .categoria h2 { font-size: 1.5rem; line-height: 1.15; margin-bottom: .5rem; }
 .categoria p { color: var(--vinho-claro); max-width: 42ch; }
 .campos { display: grid; gap: .6rem; }
-input {
+input, select, textarea {
   width: 100%;
   min-height: 3rem;
   padding: .5rem 1rem;
@@ -79,10 +79,10 @@ input {
   border: 2px solid #b98a95;
   border-radius: .75rem;
 }
-.eleitor input { margin-top: .5rem; }
+.eleitor select { margin-top: .5rem; }
 input::placeholder { color: #8a6470; font-weight: 400; }
 .votada .numero { color: var(--vinho); }
-.votada input { border-color: var(--vinho); background: #ffedb8; }
+.votada input, .votada select { border-color: var(--vinho); background: #ffedb8; }
 
 .final {
   background: var(--ouro);
@@ -93,7 +93,20 @@ input::placeholder { color: #8a6470; font-weight: 400; }
 }
 .final h2 { font-size: 2.1rem; }
 .final .numero, .final p { color: var(--vinho); }
-.final.votada input { background: #fff; }
+.final.votada select { background: #fff; }
+
+.apuracao { margin-top: 5rem; }
+.apuracao h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+.apuracao > p { max-width: 52ch; margin: .75rem 0 1.5rem; }
+.apuracao label { display: block; font-weight: 800; margin-bottom: .5rem; }
+textarea { display: block; resize: vertical; margin-bottom: 1rem; font-weight: 400; }
+.placar { padding: 1.5rem 0; border-top: 2px solid #ecd9ae; }
+.placar h3 { font: 400 1.25rem/1.2 var(--display); margin: 0 0 .75rem; }
+.placar ol { list-style: none; margin: 0; padding: 0; }
+.placar li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem .9rem; border-radius: .6rem; }
+.placar li span { min-width: 0; overflow-wrap: anywhere; }
+.placar strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.placar .lider { background: var(--ouro); font-weight: 800; }
 
 .barra {
   position: sticky;
